@@ -103,8 +103,8 @@ ctx.fillRect(0,0,W,H);
 // Новый лесной фон с движением камеры
 if(forestBg.complete && forestBg.naturalWidth>0){
 const scale=Math.max(W/forestBg.width,H/forestBg.height);
-const bgW=forestBg.widthscale;
-const bgH=forestBg.heightscale;
+const bgW=forestBg.width*scale;
+const bgH=forestBg.height*scale;
 const bgX=-(camera*.28)%(bgW-W);
 ctx.drawImage(forestBg,bgX,0,bgW,bgH);
 if(bgX+bgW<W){
@@ -125,18 +125,18 @@ ctx.restore();
 
 // Звёзды
 for(let i=0;i<65;i++){
-let x=(i157-camera.12)%W;
+let x=(i*157-camera*.12)%W;
 if(x<0)x+=W;
-let y=(i73)%245;
+let y=(i*73)%245;
 ctx.fillStyle=i%4===0?'#d8c8ff':'#8c91bd';
-ctx.globalAlpha=.35+Math.sin(time.03+i)*.25;
+ctx.globalAlpha=.35+Math.sin(time*.03+i)*.25;
 ctx.fillRect(x,y,2,2);
 }
 ctx.globalAlpha=1;
 
 // Туман
 for(let i=0;i<5;i++){
-ctx.fillStyle=rgba(135,135,190,${.04+Math.sin(time*.012+i)*.015});
+ctx.fillStyle=`rgba(135,135,190,${.04+Math.sin(time*.012+i)*.015})`;
 ctx.fillRect(0,350+i*25,W,30);
 }
 }
